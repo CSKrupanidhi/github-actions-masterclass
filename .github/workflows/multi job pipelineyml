@@ -1,0 +1,56 @@
+
+name: Multi Job CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  code-validation:
+    name: Code Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Git Version
+        run: git --version
+
+      - name: Validate Message
+        run: echo "Code validation completed"
+
+  application-testing:
+    name: Application Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Python Version
+        run: python3 --version
+
+      - name: Execute Test
+        run: python3 -c "print('Application test successful')"
+
+  application-packaging:
+    name: Application Packaging
+    runs-on: ubuntu-latest
+
+    needs:
+      - code-validation
+      - application-testing
+
+    steps:
+      - name: Package Application
+        run: echo "Application packaging completed"
+
+      - name: Final Message
+        run: echo "CI Pipeline completed successfully"
