@@ -1,0 +1,13 @@
+name: Push Event Demo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome
+        run: echo "Code pushed successfully"
