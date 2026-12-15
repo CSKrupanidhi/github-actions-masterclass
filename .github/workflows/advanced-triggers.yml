@@ -1,0 +1,65 @@
+
+name: Advanced Workflow Triggers
+
+on:
+
+  # Trigger 1: Push
+  push:
+    branches:
+      - main
+    paths:
+      - 'app.py'
+      - 'test_app.py'
+      - 'requirements.txt'
+
+  # Trigger 2: Pull Request
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+  # Trigger 3: Manual execution
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select deployment environment'
+        required: true
+        type: choice
+        options:
+          - development
+          - staging
+          - production
+
+  # Trigger 4: Scheduled execution
+  schedule:
+    - cron: '30 0 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+
+  trigger-demo:
+    name: Trigger Verification
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Event
+        run: echo "Workflow triggered successfully"
+
+      - name: Display Trigger Information
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+
+      - name: Display Manual Environment
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo "Selected environment: ${{ inputs.environment }}"
