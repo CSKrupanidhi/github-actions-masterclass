@@ -1,0 +1,20 @@
+name: Parallel Jobs Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Validating code"
+
+  testing:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Testing application"
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Scanning application"
